@@ -2,6 +2,16 @@ use rand::Rng;
 use crate::common::{Kind, mod_pow};
 
 pub fn is_composite(n: u64, rounds: u32) -> Kind {
+    if n < 2 {
+        return Kind::Composite;
+    }
+    if n < 4 {
+        return Kind::ProbablyPrime;
+    }
+    if n == 4 {
+        return Kind::Composite;
+    }
+
     let (d, s) = find_s_d(n);
     let mut rng = rand::thread_rng();
 
