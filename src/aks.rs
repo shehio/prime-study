@@ -12,24 +12,14 @@ pub fn is_prime(n: u128) -> Kind {
 }
 
 fn get_binomial(n: u128) -> Vec<u128> {
-    let mut vec = Vec::new();
-    for i in 0 .. (n + 1) {
-        vec.push(get_binomial_coefficient(n, i))
+    let len = (n + 1) as usize;
+    let mut row = vec![0u128; len];
+    row[0] = 1;
+    for i in 1..len {
+        for j in (1..=i).rev() {
+            row[j] = (row[j] + row[j - 1]) % n;
+        }
     }
 
-    return vec;
-}
-
-fn get_binomial_coefficient(mut n: u128, mut k: u128) -> u128 {
-    if k > n - k {
-        k = n - k
-    }
-
-    let mut coefficient = 1;
-    for i in 0 .. k {
-        coefficient *= (n - i);
-        coefficient /= (i + 1);
-    }
-
-    return coefficient
+    return row;
 }
