@@ -35,14 +35,14 @@ impl fmt::Display for CompositeKind {
 
 pub fn mod_pow(mut base: u64, mut exp: u64, modulus: u64) -> u64 {
     if modulus == 1 { return 0 }
-    let mut result = 1;
+    let mut result: u64 = 1;
     base = base % modulus;
     while exp > 0 {
         if exp % 2 == 1 {
-            result = result * base % modulus;
+            result = (result as u128 * base as u128 % modulus as u128) as u64;
         }
         exp = exp >> 1;
-        base = base * base % modulus
+        base = (base as u128 * base as u128 % modulus as u128) as u64;
     }
     result
 }
