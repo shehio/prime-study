@@ -48,3 +48,35 @@ fn find_s_d(n: u64) -> (u64, u64) {
         }
     }
 }
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn small_numbers() {
+        assert_eq!(is_composite(0, 5), Kind::Composite);
+        assert_eq!(is_composite(1, 5), Kind::Composite);
+        assert_eq!(is_composite(2, 5), Kind::ProbablyPrime);
+        assert_eq!(is_composite(3, 5), Kind::ProbablyPrime);
+        assert_eq!(is_composite(4, 5), Kind::Composite);
+    }
+
+    #[test]
+    fn primes_are_probably_prime() {
+        // Miller-Rabin never reports a prime as composite, so this is deterministic.
+        for p in [5u64, 7, 23, 97, 7919] {
+            assert_eq!(is_composite(p, 10), Kind::ProbablyPrime);
+        }
+    }
+
+    #[test]
+    fn composites_are_detected() {
+        // At least 3/4 of the bases are witnesses for each composite, so the
+        // failure odds over 20 rounds are negligible. 561 is a Carmichael number
+        // that fools the Fermat test but not Miller-Rabin.
+        for c in [9u64, 15, 221, 561, 1105] {
+            assert_eq!(is_composite(c, 20), Kind::Composite);
+        }
+    }
+}
