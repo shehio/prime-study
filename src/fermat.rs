@@ -4,7 +4,7 @@ use crate::common::{Kind, mod_pow};
 pub fn is_prime(n: u64, rounds: u32) -> Kind {
     let mut rng = rand::thread_rng();
 
-    if n == 1 || n == 4 {
+    if n < 2 || n == 4 {
         return Kind::Composite;
     }
     if n <= 3 {
@@ -27,6 +27,7 @@ mod tests {
 
     #[test]
     fn small_numbers() {
+        assert_eq!(is_prime(0, 5), Kind::Composite);
         assert_eq!(is_prime(1, 5), Kind::Composite);
         assert_eq!(is_prime(2, 5), Kind::Prime);
         assert_eq!(is_prime(3, 5), Kind::Prime);
