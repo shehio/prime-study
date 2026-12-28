@@ -80,7 +80,8 @@ pub fn is_square(m: u64) -> bool {
 // inefficient implementation
 pub fn get_factors(m: u64) -> Vec<u64> {
     let mut vec = Vec::new();
-    for i in 1 .. (m + 1) {
+    // Inclusive range: m + 1 overflows for m == u64::MAX.
+    for i in 1 ..= m {
         if m % i == 0 {
             vec.push(i)
         }
@@ -90,6 +91,11 @@ pub fn get_factors(m: u64) -> Vec<u64> {
 }
 
 pub fn divides(m: u64, n: u64) -> bool {
+    // 0 divides nothing but 0, and n % 0 would panic.
+    if m == 0 {
+        return n == 0;
+    }
+
     return n % m == 0;
 }
 
@@ -143,5 +149,8 @@ mod tests {
     fn divides_works() {
         assert!(divides(2, 560));
         assert!(!divides(3, 10));
+        // Nothing but 0 is a multiple of 0; neither case may panic.
+        assert!(divides(0, 0));
+        assert!(!divides(0, 7));
     }
 }
